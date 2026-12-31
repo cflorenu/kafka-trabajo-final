@@ -4,6 +4,8 @@ Alternativa al [despliegue en EC2](guia-ec2.md): los contenedores corren en un e
 Cloudflare entrega una URL pública `https` para la API y otra para Kafdrop. No requiere cuenta
 ni abrir puertos en el router.
 
+![Arquitectura](img/arquitectura.png)
+
 ```bash
 cd fuentes
 docker compose --profile tunel up -d --build

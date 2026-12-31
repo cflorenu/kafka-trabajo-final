@@ -1,6 +1,8 @@
 # Despliegue en AWS (EC2)
 
-![Arquitectura](img/arquitectura.png)
+![Arquitectura en AWS](img/arquitectura-aws.png)
+
+Propuesta de despliegue en la nube. La entrega actual usa la [guía del túnel](guia-tunel.md).
 
 Todo corre en una sola EC2 con Docker Compose. Kafka no se publica a internet: solo se
 accede a la API (puerto 80) y a Kafdrop (puerto 9000).

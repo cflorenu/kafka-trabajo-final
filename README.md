@@ -14,10 +14,11 @@ Kafdrop :9000 ─► mensajes y offsets
 
 | Carpeta | Contenido |
 |---|---|
-| [`docs/arquitectura.drawio`](docs/arquitectura.drawio) | Diagrama de arquitectura ([imagen](docs/img/arquitectura.png)) |
-| [`docs/guia-ec2.md`](docs/guia-ec2.md) | Despliegue en AWS |
+| [`docs/arquitectura.drawio`](docs/arquitectura.drawio) | Arquitectura desplegada ([imagen](docs/img/arquitectura.png)) |
+| [`docs/arquitectura-aws.drawio`](docs/arquitectura-aws.drawio) | Arquitectura propuesta en AWS ([imagen](docs/img/arquitectura-aws.png)) |
+| [`docs/guia-ec2.md`](docs/guia-ec2.md) | Propuesta de despliegue en AWS |
 | [`docs/guia-tunel.md`](docs/guia-tunel.md) | Endpoint público con Cloudflare Tunnel |
-| [`docs/evidencias.md`](docs/evidencias.md) | Capturas de AWS, API y Kafdrop |
+| [`docs/evidencias.md`](docs/evidencias.md) | Capturas de los contenedores, la API y Kafdrop |
 | `fuentes/payments-api` | API REST productora (Spring Boot) |
 | `fuentes/payments-stream` | Kafka Streams, KTable y API de consulta |
 | `fuentes/docker-compose.yml` | Kafka (KRaft), aplicaciones, Nginx y Kafdrop |
@@ -54,7 +55,7 @@ curl http://localhost/api/v1/search
 curl 'http://localhost/api/v1/search?card_id=12345678'   # una sola tarjeta
 ```
 
-En AWS se reemplaza `localhost` por la IP pública.
+Para probar por internet se reemplaza `http://localhost` por la URL pública.
 
 `/api/v1/accounts` es un alias de `/api/v1/search`.
 
