@@ -50,6 +50,11 @@ tunel-kafdrop     cloudflare/cloudflared:latest         Up 9 minutes
 ### Tópicos
 ![Tópicos](img/09-kafdrop-topicos.png)
 
+### Offsets de `payments`
+Hay 3 mensajes y el grupo `payments-stream` tiene lag 0: el stream los procesó todos.
+
+![Detalle de payments](img/10-kafdrop-payments.png)
+
 ### Mensajes de `payments`
 Partición 0: abono y consumo de la tarjeta 12345678.
 
