@@ -16,6 +16,7 @@ Kafdrop :9000 ─► mensajes y offsets
 |---|---|
 | [`docs/arquitectura.drawio`](docs/arquitectura.drawio) | Diagrama de arquitectura ([imagen](docs/img/arquitectura.png)) |
 | [`docs/guia-ec2.md`](docs/guia-ec2.md) | Despliegue en AWS |
+| [`docs/guia-tunel.md`](docs/guia-tunel.md) | Endpoint público con Cloudflare Tunnel |
 | [`docs/evidencias.md`](docs/evidencias.md) | Capturas de AWS, API y Kafdrop |
 | `fuentes/payments-api` | API REST productora (Spring Boot) |
 | `fuentes/payments-stream` | Kafka Streams, KTable y API de consulta |

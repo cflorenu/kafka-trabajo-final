@@ -103,5 +103,22 @@ services:
       # Kafdrop no tiene login: se expone solo para consulta.
       CMD_ARGS: --topic.deleteEnabled=false --topic.createEnabled=false
 
+  # Endpoint publico sin nube: docker compose --profile tunel up -d
+  tunel-api:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://nginx:80
+    depends_on:
+      - nginx
+
+  tunel-kafdrop:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://kafdrop:9000
+    depends_on:
+      - kafdrop
+
 volumes:
   kafka-data:
