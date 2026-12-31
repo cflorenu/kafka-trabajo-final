@@ -1,0 +1,20 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost:9092}
+    streams:
+      application-id: ${APPLICATION_ID:payments-stream}
+      state-dir: ${STATE_DIR:/tmp/payments-stream}
+      replication-factor: ${REPLICATION_FACTOR:1}
+      properties:
+        # Evita sumar dos veces un pago si la app se reinicia a mitad de proceso.
+        "[processing.guarantee]": exactly_once_v2
+        # Un mensaje ilegible se registra en el log y se omite.
+        "[default.deserialization.exception.handler]": org.apache.kafka.streams.errors.LogAndContinueExceptionHandler
+
+app:
+  topic:
+    payments: ${TOPIC_PAYMENTS:payments}
+    balances: ${TOPIC_BALANCES:balances}
